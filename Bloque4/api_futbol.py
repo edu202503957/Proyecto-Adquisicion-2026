@@ -1,9 +1,8 @@
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
-API_KEY= "d698e60d73914fc8b71b215521180194"
 URL = "https://api.football-data.org/v4/competitions/WC/teams"
-#API_KEY = getpass("Introduce tu API Key: ")
+API_KEY = input("Introduce tu API Key: ")
 r = requests.get(URL,headers={"X-Auth-Token": API_KEY},params={"season": 2026},timeout=10)
 r.raise_for_status()
 datos = r.json()
